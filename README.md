@@ -11,11 +11,12 @@
 - `tools/task-order-lint.js`：任务书 lint（四要素、证据口径、判断行等）。
 - `tools/errors-ledger.js`：错误台账（add / list / due / transfer），按现象合并计数、到阈值生成转会任务。
 - `tools/rules-ledger.js`：规则/提示词改动登记台账（add / list / check）。
+- [运行时对账](docs/runtime-reconciliation.md)：从独立事件清单发现漏跑、重复回执、版本不符和验收证据缺口。
 
 ## 用法
 
 - Skill：把 `skills/<name>/` 整个文件夹放进你的 Agent skill 目录（或按宿主说明安装）。SKILL.md 里引用的 `tools/...` 请从本仓库根目录运行。
-- 工具都支持 `node tools/<name>.js help` 看用法。默认台账路径相对当前工作目录（`notes/`、`.scratch/`），可用环境变量覆盖：
+- 除运行时对账工具外，其他工具支持 `node tools/<name>.js help` 看用法。默认台账路径相对当前工作目录（`notes/`、`.scratch/`），可用环境变量覆盖：
   `DSH_ERRORS_LEDGER`、`DSH_ERRORS_TRANSFER_DIR`、`DSH_WORK_GATE_LEDGER`。
 
 快速试一下回执对账：
