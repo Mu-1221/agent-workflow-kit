@@ -1,5 +1,7 @@
 # agent-workflow-kit
 
+[条件回忆实验版 v0.1.0](recall/) · [反 Anthropic 宣言](MANIFESTO.md) · [许可原文](LICENSE)
+
 一组给 AI Agent 用的工作法与配套小工具：**先分诊再动手、先定证据再派活、回执按合同对账、错误定量转成结构修正**。纯 Node.js，零第三方依赖。
 
 ## 包含什么
@@ -35,3 +37,13 @@ node tools/receipt-lint.js receipt <合同.md|contract.json> <回执.md|receipt.
 ## 许可
 
 见 `LICENSE`（非商业使用，含 NO CLAUDE 排除条款）。
+
+## 为什么要按需回忆
+
+任务书保留目标和验收标准，经验卡只补充过去踩过的坑。比如插件注册失败时，先提醒检查插入位置，等验收指出缺项后才给出旧配置。旧配置不能充当这次的验收结果。
+
+**复核方法**　运行 `node recall/demo.mjs` 比较三种策略，再运行 `node --test recall/test.mjs`。模块独立运行，未改变原有工具。
+
+### 研究路径与边界
+
+先固定任务和验收合同，再把失败案例变成经验候选，最后用独立任务验证按需追加是否值得。 参见[跨项目研究笔记与原始论文](https://github.com/Mu-1221/agent-workflow-kit/blob/main/recall/RESEARCH.md)。这些是可对照的方法，未接入宿主的功能不计入本版能力。
