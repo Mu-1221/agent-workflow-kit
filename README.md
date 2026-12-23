@@ -1,12 +1,12 @@
 # agent-workflow-kit
 
-[条件回忆与检索实验版 v0.2.0](recall/) · [反 Anthropic 宣言](MANIFESTO.md) · [许可原文](LICENSE)
+[条件回忆与检索实验版 v0.3.0](recall/) · [反 Anthropic 宣言](MANIFESTO.md) · [许可原文](LICENSE)
 
 一组给 AI Agent 用的工作法与配套小工具：**先分诊再动手、先定证据再派活、回执按合同对账、错误定量转成结构修正**。纯 Node.js，零第三方依赖。
 
-## 新增：先判断去哪查，再核对依据是否够用
+## 新增：[MARC 官方查表与离线复用](recall/MARC.md)
 
-[字段级检索示例](recall/PLANNING.md) · [下载实验包](https://github.com/Mu-1221/agent-workflow-kit/releases/tag/recall-v0.2.0)。分流与覆盖检查在本地执行，不向外部服务发送任务。
+[字段级检索示例](recall/PLANNING.md) · [下载实验包](https://github.com/Mu-1221/agent-workflow-kit/releases/tag/recall-v0.3.0)。分流与覆盖检查在本地执行。新增可选的官方查表适配器，只请求固定的公开规范页面。
 
 ## 包含什么
 

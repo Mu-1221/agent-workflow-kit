@@ -1,4 +1,4 @@
-# 条件回忆 v0.2.0 · 实验版
+# 条件回忆 v0.3.0 · 实验版
 
 一个零依赖的 Node.js 模块。面对同一个问题，完整复述历史可能增加负担，只有摘要又可能不够用。这里把“何时补充细节”交给可测试的事件规则。
 
@@ -7,8 +7,12 @@
 ~~~sh
 node recall/demo.mjs
 node recall/research-demo.mjs
-node --test recall/test.mjs recall/planner.test.mjs
+node --test recall/test.mjs recall/planner.test.mjs recall/marc.test.mjs
 ~~~
+
+## 可选的联网查表
+
+[官方字段核对、离线复用与实验记录](MARC.md)。默认示例不联网。
 
 ## 决定查什么
 
