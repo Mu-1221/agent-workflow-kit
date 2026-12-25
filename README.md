@@ -1,5 +1,7 @@
 # agent-workflow-kit
 
+[二期工程交付与验收 v0.4.0 预发布](execution/) · Python 离线示例、依赖队列和证据检查
+
 [条件回忆与检索实验版 v0.3.0](recall/) · [反 Anthropic 宣言](MANIFESTO.md) · [许可原文](LICENSE)
 
 一组给 AI Agent 用的工作法与配套小工具：**先分诊再动手、先定证据再派活、回执按合同对账、错误定量转成结构修正**。纯 Node.js，零第三方依赖。
