@@ -63,7 +63,7 @@ class Queue:
             self.move(key,allowed,state,note)
             self.db.execute("UPDATE jobs SET note=? WHERE id=?", (note,key))
 
-    def verify(self, key, artifact, checker):
+    def verify(self, key, artifact, checker, *, received=False):
         raw = encode(artifact)
         if len(raw.encode()) > 65536:
             raise ValueError('artifact too large')
@@ -77,7 +77,7 @@ class Queue:
                 return job
             if any(self.get(k)['state'] != 'accepted' for k in json.loads(job['deps'])):
                 raise ValueError('blocked')
-            self.move(key,{'ready'},'running',digest)
+            self.move(key,{'received' if received else 'ready'},'running',digest)
             self.db.execute("UPDATE jobs SET artifact=?,digest=? WHERE id=?", (raw,digest,key))
         try:
             report = checker(json.loads(raw))
@@ -92,3 +92,5 @@ class Queue:
             self.move(key,{'running'},state,data)
             self.db.execute("UPDATE jobs SET report=? WHERE id=?", (data,key))
         return self.get(key)
+
+

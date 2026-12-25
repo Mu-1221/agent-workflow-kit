@@ -1,5 +1,7 @@
 # agent-workflow-kit
 
+[二期收尾 v0.5.0 预发布](execution/PHASE2.md) · 受限选材、并行预算、反馈修正与接续
+
 [二期工程交付与验收 v0.4.0 预发布](execution/) · Python 离线示例、依赖队列和证据检查
 
 [条件回忆与检索实验版 v0.3.0](recall/) · [反 Anthropic 宣言](MANIFESTO.md) · [许可原文](LICENSE)
