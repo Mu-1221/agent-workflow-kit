@@ -3,7 +3,7 @@
  * errors-ledger —— 错误结构化台账：让「同一现象第 3 次」能被脚本判出来并生成转会任务，不再靠人肉翻 Markdown 表格。
  *
  * 用法：
- *   node "./tools/errors-ledger.js" add <现象> [--layer L1|L2|L3|L4] [--check "<验收命令>"]
+ *   node "./tools/errors-ledger.js" add <现象> [--job ID] [--layer L1|L2|L3|L4] [--check "<验收命令>"]
  *   node "./tools/errors-ledger.js" list [N]
  *   node "./tools/errors-ledger.js" due
  *   node "./tools/errors-ledger.js" transfer <id>
@@ -121,7 +121,7 @@ function isTransferable(e) {
 function cmdAdd(rawPhenomenon, flags) {
   const phenomenon = String(rawPhenomenon == null ? '' : rawPhenomenon).trim();
   if (!phenomenon) {
-    process.stderr.write('用法：node errors-ledger.js add <现象> [--layer L1|L2|L3|L4] [--check "<验收命令>"]\n');
+    process.stderr.write('用法：node errors-ledger.js add <现象> [--job ID] [--layer L1|L2|L3|L4] [--check "<验收命令>"]\n');
     return 3;
   }
   const file = ledgerPath();
@@ -147,6 +147,15 @@ function cmdAdd(rawPhenomenon, flags) {
   }
 
   if (record) {
+    if (flags.job) {
+      const jobs = record.jobs || [];
+      if (!Array.isArray(jobs)) return 2;
+      if (jobs.includes(flags.job)) {
+        process.stdout.write(JSON.stringify(record) + '\n');
+        return 0;
+      }
+      record.jobs = [...jobs, flags.job];
+    }
     const n = Number(record['次数']);
     record['次数'] = (Number.isFinite(n) ? n : 0) + 1;
     record['最近'] = iso;
@@ -164,6 +173,7 @@ function cmdAdd(rawPhenomenon, flags) {
       '层': flags.layer || 'L3',
       '验收命令': flags.check || ''
     };
+    if (flags.job) record.jobs = [flags.job];
     lines.push(JSON.stringify(record));
   }
 
@@ -299,7 +309,7 @@ function cmdTransfer(idArg) {
 }
 
 const USAGE = '用法：\n' +
-  '  node errors-ledger.js add <现象> [--layer L1|L2|L3|L4] [--check "<验收命令>"]\n' +
+  '  node errors-ledger.js add <现象> [--job ID] [--layer L1|L2|L3|L4] [--check "<验收命令>"]\n' +
   '  node errors-ledger.js list [N]\n' +
   '  node errors-ledger.js due\n' +
   '  node errors-ledger.js transfer <id>\n';
@@ -308,7 +318,13 @@ function parseFlags(rest) {
   const flags = { layer: '', check: null };
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
-    if (a === '--layer') {
+    if (a === '--job' || a.startsWith('--job=')) {
+      flags.job = a === '--job' ? rest[++i] : a.slice(6);
+      if (!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$/.test(flags.job || '')) {
+        process.stderr.write('--job 需要独立工单编号\n');
+        return {error:true};
+      }
+    } else if (a === '--layer') {
       const v = normLayer(rest[i + 1]);
       if (!v) {
         process.stderr.write('--layer 只能是 L1|L2|L3|L4\n');

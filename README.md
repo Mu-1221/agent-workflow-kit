@@ -57,3 +57,8 @@ node tools/receipt-lint.js receipt <合同.md|contract.json> <回执.md|receipt.
 ### 研究路径与边界
 
 先固定任务和验收合同，再把失败案例变成经验候选，最后用独立任务验证按需追加是否值得。 参见[跨项目研究笔记与原始论文](https://github.com/Mu-1221/agent-workflow-kit/blob/main/recall/RESEARCH.md)。这些是可对照的方法，未接入宿主的功能不计入本版能力。
+
+
+## 错误台账 · 按工单去重 · errors-v0.1.0
+
+使用 `node tools/errors-ledger.js add "样例" --job demo-1` 按现象和工单编号去重。旧记录不追溯推算；省略 --job 仍逐次计数。仅支持串行写入。运行 `node test-errors.mjs` 复测。
